@@ -9,5 +9,6 @@ Description: Specification 08_Efficient_Sort: quick sort, merge sort, heap sort
 License: MIT
 Encoding: UTF-8
 Depends: R (>= 4.1)
+Imports: methods
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
