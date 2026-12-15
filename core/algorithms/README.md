@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan sobre **vectores atómicos** (el «array» de
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `make test` + testthat | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `make test` + testthat | 5 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `make test` + testthat | 23 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `make test` + testthat | 8 | ✅ |
 
 ---
 
@@ -47,17 +48,33 @@ algorithms/
 │   │       └── test-queue.R         # 1 test para Queue
 │   ├── .gitignore                   # Ignora artefactos de R
 │   └── README.md
-└── data_structures_advanced/        # 07_Data_Structures_Advanced
-    ├── DESCRIPTION                  # Manifiesto del paquete (dataStructuresAdvanced)
-    ├── NAMESPACE                    # Clases y funciones exportadas
+├── data_structures_advanced/        # 07_Data_Structures_Advanced
+│   ├── DESCRIPTION                  # Manifiesto del paquete (dataStructuresAdvanced)
+│   ├── NAMESPACE                    # Clases y funciones exportadas
+│   ├── Makefile                     # Punto de entrada: make test
+│   ├── R/
+│   │   └── data_structures_advanced.R # Clases de referencia y operaciones del contrato
+│   ├── tests/
+│   │   ├── testthat.R               # test_check() para R CMD check
+│   │   └── testthat/
+│   │       ├── helper-contract.R    # Helper expect_contract
+│   │       └── test-data-structures-advanced.R # 23 tests (156 aserciones)
+│   ├── .gitignore                   # Ignora artefactos de R
+│   └── README.md
+└── efficient_sort/                  # 08_Efficient_Sort
+    ├── DESCRIPTION                  # Manifiesto del paquete (efficientSort)
+    ├── NAMESPACE                    # Las 4 operaciones exportadas
     ├── Makefile                     # Punto de entrada: make test
     ├── R/
-    │   └── data_structures_advanced.R # Clases de referencia y operaciones del contrato
+    │   └── efficient_sort.R         # 4 algoritmos, nodo S4 y ayudas internas
     ├── tests/
     │   ├── testthat.R               # test_check() para R CMD check
     │   └── testthat/
-    │       ├── helper-contract.R    # Helper expect_contract
-    │       └── test-data-structures-advanced.R # 23 tests (156 aserciones)
+    │       ├── helper-contract.R    # Ejecutor compartido y registro de algoritmos
+    │       ├── test-sorting.R       # Contrato de orden compartido por los 4 algoritmos
+    │       ├── test-heap.R          # Invariantes del heap
+    │       ├── test-red-black.R     # Invariantes LLRB
+    │       └── test-scaffold.R      # Archivo vacío, residuo del andamiaje
     ├── .gitignore                   # Ignora artefactos de R
     └── README.md
 ```
@@ -100,6 +117,10 @@ make test
 
 # Data Structures Advanced Tests
 cd ../data_structures_advanced
+make test
+
+# Efficient Sort Tests
+cd ../efficient_sort
 make test
 ```
 

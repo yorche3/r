@@ -1,0 +1,6 @@
+importFrom(methods, setClass)
+
+export(quick_sort)
+export(merge_sort)
+export(heap_sort)
+export(red_black_tree_sort)
